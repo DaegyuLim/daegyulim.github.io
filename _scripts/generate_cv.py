@@ -95,8 +95,10 @@ story += [section('Scholarships'),
     p('Samsung Electronics Ph.D. Student Sponsorship Program, Device Solutions, September 2022.'),
     p('National Science &amp; Technology Scholarship, Korea Student Aid Foundation, 2014.')]
 story += [section('Reviewer service'),
-    p('IEEE Robotics and Automation Letters (RA-L), 2025. ' + link('Reviewer list', 'https://www.ieee-ras.org/wp-content/uploads/2026/02/RA-L-Reviewers-List-2025.pdf')),
-    p('IEEE International Conference on Robotics and Automation (ICRA), 2025. ' + link('Reviewer list', 'https://www.ieee-ras.org/images/conferences/ICRA/2025/ICRA25_ReviewerList_Formated.pdf'))]
+    p('<b>Journals:</b> IEEE Robotics and Automation Letters (RA-L); IEEE Robotics &amp; Automation Magazine.'),
+    p('<b>ICRA:</b> IEEE International Conference on Robotics and Automation, 2021, 2025, 2026, 2027.'),
+    p('<b>IROS:</b> IEEE/RSJ International Conference on Intelligent Robots and Systems, 2023, 2024.'),
+    p('<b>Humanoids:</b> IEEE-RAS International Conference on Humanoid Robots, 2025, 2026.')]
 def footer(canvas, doc):
     canvas.saveState()
     canvas.setStrokeColor(colors.HexColor('#dce4e1'))
