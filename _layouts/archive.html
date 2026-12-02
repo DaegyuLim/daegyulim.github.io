@@ -1,28 +1,20 @@
 ---
 layout: default
 ---
-
-<h1>
-  {{ page.title }}
-</h1>
-
-<ul class="posts-container">
-  {% for post in site.posts %}
-    {% if post.type == 'paper'%}
-      {% unless post.next %}
-        <h3>{{ post.date | date: '%Y' }}</h3>
-      {% else %}
-        {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-        {% capture nyear %}{{ post.next.date | date: '%Y' }}{% endcapture %}
-        {% if year != nyear %}
-          <h3>{{ post.date | date: '%Y' }}</h3>
-        {% endif %}
-      {% endunless %}
-      <li itemscope>
-        <a href="{{ site.github.url }}{{ post.url }}">{{ post.title }}.</a> <br>
-        <a style="text-decoration: none;">{{ post.author }}. {{ post.journal }}.</a>
-        <p class="post-date"><span><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%B %-d" }} </span></p>
-      </li>
-    {% endif %}
+<section class="archive-page" aria-labelledby="archive-title">
+  <p class="eyebrow">Research</p>
+  <h1 id="archive-title">{{ page.title }}</h1>
+  <p class="archive-intro">Research on humanoid robotics, manipulation, and robot learning.</p>
+  {% assign papers = site.posts | where: 'type', 'paper' %}
+  {% assign years = papers | group_by_exp: 'paper', "paper.date | date: '%Y'" %}
+  {% for year in years %}
+    <div class="archive-year"><h2>{{ year.name }}</h2><div class="publication-list">
+      {% for post in year.items %}
+      <article class="publication-item">
+        <div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p class="publication-authors">{{ post.author }}</p><p class="publication-venue">{{ post.journal }}</p></div>
+        <a class="publication-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a>
+      </article>
+      {% endfor %}
+    </div></div>
   {% endfor %}
-</ul>
+</section>
