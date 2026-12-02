@@ -6,5 +6,6 @@ author: "Hyeonjun Park, <strong>Daegyu Lim</strong>, Seungyeon Kim, Sumin Park"
 journal: "Journal of Korea Robotics Society, 20(1), 61–68, 2025"
 doi: "https://doi.org/10.7746/jkros.2025.20.1.061"
 preprint: "https://arxiv.org/abs/2410.16981"
+thumbnail: "publications/proleptic-temporal-ensemble.jpg"
 ---
 This work proposes a temporal ensemble method for speeding up robot tasks generated through imitation learning by incorporating predictions of future actions.

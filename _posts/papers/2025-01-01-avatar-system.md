@@ -7,5 +7,6 @@ journal: "International Journal of Social Robotics, 17, 379–407, 2025"
 doi: "https://doi.org/10.1007/s12369-024-01152-y"
 youtube_id: "rehGcSoCrSU"
 youtube_title: "Avatar XPRIZE: TEAM SNU Final — DYROS"
+thumbnail: "publications/avatar-system.jpg"
 ---
 TEAM SNU presents a robotic avatar system for tele-existence, combining a mobile humanoid platform with interfaces for intuitive teleoperation and whole-body control.

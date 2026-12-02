@@ -11,8 +11,21 @@ layout: default
     <div class="archive-year"><h2>{{ year.name }}</h2><div class="publication-list">
       {% for post in year.items %}
       <article class="publication-item">
-        <div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p class="publication-authors">{{ post.author }}</p><p class="publication-venue">{{ post.journal }}</p></div>
-        <a class="publication-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a>
+        <div class="publication-visual">
+          <a class="publication-thumbnail" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/' | append: post.thumbnail | relative_url }}" alt="" loading="lazy" width="640" height="400"></a>
+          {% if post.thumbnail_note %}<span class="publication-thumbnail-note">{{ post.thumbnail_note }}</span>{% endif %}
+        </div>
+        <div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p class="publication-authors">{{ post.author }}</p>
+          <p class="publication-venue">{{ post.journal }}</p>
+          <div class="publication-links">
+            <a href="{{ post.url | relative_url }}">Details</a>
+            {% if post.pdf %}<a href="{{ '/assets/' | append: post.pdf | relative_url }}">Paper</a>{% elsif post.doi %}<a href="{{ post.doi | escape }}">Paper</a>{% endif %}
+            {% if post.preprint %}<a href="{{ post.preprint | escape }}">Preprint</a>{% endif %}
+            {% if post.source_url %}<a href="{{ post.source_url | escape }}">{{ post.source_label | default: 'Source' }}</a>{% endif %}
+          </div>
+        </div>
       </article>
       {% endfor %}
     </div></div>

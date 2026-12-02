@@ -41,7 +41,7 @@ def plain(x):
 
 def get_papers():
     papers = []
-    for file in (ROOT / '_posts').glob('*.md'):
+    for file in (ROOT / '_posts' / 'papers').glob('*.md'):
         source = file.read_text(encoding='utf-8')
         if not source.startswith('---\n'):
             continue
@@ -56,7 +56,7 @@ def get_papers():
         papers.append((date, slug, meta))
     return sorted(papers, key=lambda paper: paper[0], reverse=True)
 
-story = [p('DAEGYU LIM', 'name'), p('Chief AI Officer, ROBROS Inc.  |  ' + link('dgyo3784@gmail.com', 'mailto:dgyo3784@gmail.com') + '  |  ' + link('daegyulim.github.io', 'https://daegyulim.github.io/'), 'contact')]
+story = [p('DAEGYU LIM', 'name'), p('Chief AI Officer, ROBROS Inc.  |  ' + link('dglim@robros.co.kr', 'mailto:dglim@robros.co.kr') + '  |  ' + link('daegyulim.github.io', 'https://daegyulim.github.io/'), 'contact')]
 story += [section('Experience'),
     p('<b>ROBROS Inc.</b>, Seoul, Republic of Korea<br/>Chief AI Officer, Jul 2025 - Present<br/>Principal Engineer, Mar 2024 - Jun 2025')]
 story += [section('Education'),
@@ -91,9 +91,6 @@ story += [section('Patents'),
 story += [section('Scholarships'),
     p('Samsung Electronics Ph.D. Student Sponsorship Program, Device Solutions, September 2022.'),
     p('National Science &amp; Technology Scholarship, Korea Student Aid Foundation, 2014.')]
-story += [section('Research skills'),
-    p('<b>Programming and robotics:</b> C/C++, Python, MATLAB, ROS/ROS 2<br/><b>Simulation:</b> MuJoCo, Isaac Gym, CoppeliaSim<br/><b>Libraries:</b> PyTorch, TensorFlow, RBDL, qpOASES, Pinocchio<br/><b>Methods:</b> Spatial kinematics, rigid-body dynamics, convex optimization, optimal control, MPC, deep learning, imitation learning, reinforcement learning, state estimation.')]
-
 def footer(canvas, doc):
     canvas.saveState()
     canvas.setStrokeColor(colors.HexColor('#dce4e1'))
